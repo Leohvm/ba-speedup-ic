@@ -1,0 +1,45 @@
+
+#define PROJECT_NAME    "@CMAKE_PROJECT_NAME@"
+#define PROJECT_VERSION "@PROJECT_VERSION@"
+#define COMPILER_IDC    "@COMPILER_VERSION@"
+
+void printInfo( std::ostream _out, const std::string _extra = "" )
+{
+  _out << PROJECT_NAME << " ";
+  if( !_extra.empty() )
+    _out << "(" << _extra << ") ";
+#ifdef PROJECT_VERSION
+  _out << "[ ver " << PROJECT_VERSION << " ]";
+#endif
+#ifdef COMPILER_IDC
+  _out << "[ " << COMPILER_IDC << " ]";
+#endif
+#ifdef BUILD_MODE
+  _out << "[ " << BUILD_MODE << " ]";
+#endif
+#ifdef BUILD_ARCH
+  _out << "[ " << BUILD_ARCH << " ]";
+#endif
+  _out << std::endl;
+}
+
+void printInfo( FILE* _file, const std::string _extra = "" )
+{
+  fprintf( _file, "%s ", PROJECT_NAME );
+  if( !_extra.empty() )
+    fprintf( _file, "(%s) ", _extra.c_str() );
+#ifdef PROJECT_VERSION
+  fprintf( _file, "[ ver %s ]", PROJECT_VERSION );
+#endif
+#ifdef COMPILER_IDC
+  fprintf( _file, "[ %s ]", COMPILER_IDC );
+#endif
+#ifdef BUILD_MODE
+  fprintf( _file, "[ %s ]", BUILD_MODE );
+#endif
+#ifdef BUILD_ARCH
+  fprintf( _file, "[ %s ]", BUILD_ARCH );
+#endif
+  fprintf( _file, "\n" );
+}
+
